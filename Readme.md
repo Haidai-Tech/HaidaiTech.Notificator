@@ -4,13 +4,15 @@ Haidai Notificator is a project developed by the Haidai team, implementing the N
 
 ## Release Versions
 
+- **11.x** adds a .NET 11 (`net11.0`) build alongside the existing .NET Standard 2.1 (`netstandard2.1`) build. Starting with this release, the NuGet package’s major version identifies the latest .NET version that HaidaiTech.Notificator explicitly targets.
+
 - **5.0.0:** The project was updated to .NET 10
 
 ## Release Notes
 
 ### Version 4.0.0
 
-- **Added `FriendlyMessage` to `NotificationContextMessage`**: Introduced a `FriendlyMessage` property to improve communication in certain scenarios. Unlike technical messages, a `FriendlyMessage` is tailored for users or systems, making it more appropriate for display without exposing sensitive details. This approach enhances security by preventing the disclosure of internal issues.  
+- **Added `FriendlyMessage` to `NotificationContextMessage`**: Introduced a `FriendlyMessage` property to improve communication in certain scenarios. Unlike technical messages, a `FriendlyMessage` is tailored for users or systems, making it more appropriate for display without exposing sensitive details. This approach enhances security by preventing the disclosure of internal issues.
 
 - **Optimized `NotificationContext`**: Improved the internal implementation of `NotificationContext` for better performance and maintainability.
 
@@ -23,7 +25,7 @@ Haidai Notificator is a project developed by the Haidai team, implementing the N
 This release introduces an extension method that injects NotificationContext into the dependency injection container. Now you can do:
 
 ```csharp
-// ASP.NET Core 
+// ASP.NET Core
 
 // Program.cs
 
@@ -45,7 +47,7 @@ builder.Services.AddNotificationContextService<MyCustomNotificationContextMessag
 
 builder.Services.AddScoped<INotificationContext<NotificationContextMessage>, NotificationContext<NotificationContextMessage>>();
 
-//or 
+//or
 builder.Services.AddScoped<INotificationContext<MyCustomNotificationContextMessage>, NotificationContext<MyCustomNotificationContextMessage>>();
 
 ```
